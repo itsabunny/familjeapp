@@ -1,0 +1,4 @@
+node_modules/
+familjeapp.db
+*.log
+.env

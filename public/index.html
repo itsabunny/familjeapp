@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Familjeapp</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Familjeapp</h1>
+            <nav class="tabs">
+                <button class="tab-btn active" data-tab="schema">Schema</button>
+                <button class="tab-btn" data-tab="medicin">Mediciner</button>
+                <button class="tab-btn" data-tab="inkop">Inköpslista</button>
+            </nav>
+        </header>
+
+        <main>
+            <section id="schema" class="tab-content active">
+                <div class="section-header">
+                    <h2>Dagsschema</h2>
+                    <div>
+                        <label for="scheduleDay">Dag: </label>
+                        <select id="scheduleDay">
+                            <option value="1">Måndag</option>
+                            <option value="2">Tisdag</option>
+                            <option value="3">Onsdag</option>
+                            <option value="4">Torsdag</option>
+                            <option value="5">Fredag</option>
+                            <option value="6">Lördag</option>
+                            <option value="0">Söndag</option>
+                        </select>
+                        <button class="btn-primary" id="addActivityBtn">+ Lägg till aktivitet</button>
+                    </div>
+                </div>
+                <div class="schedule-container">
+                    <div class="time-column left" id="timeColumnLeft"></div>
+                    <div class="schedule-grid">
+                        <div class="person-headers" id="personHeaders"></div>
+                        <div class="timeline-grid" id="timelineGrid"></div>
+                    </div>
+                    <div class="time-column right" id="timeColumnRight"></div>
+                </div>
+            </section>
+
+            <section id="medicin" class="tab-content">
+                <div class="section-header">
+                    <h2>Medicinlista</h2>
+                    <button class="btn-primary" id="addMedicineBtn">+ Lägg till medicin</button>
+                </div>
+                <div id="medicineList"></div>
+            </section>
+
+            <section id="inkop" class="tab-content">
+                <div class="section-header">
+                    <h2>Inköpslista</h2>
+                    <button class="btn-primary" id="addShoppingBtn">+ Lägg till vara</button>
+                </div>
+                <div id="shoppingList"></div>
+            </section>
+        </main>
+    </div>
+
+    <div id="activityModal" class="modal">
+        <div class="modal-content">
+            <span class="close">×</span>
+            <h3>Lägg till aktivitet</h3>
+            <form id="activityForm">
+                <label for="activityName">Aktivitet:</label>
+                <input type="text" id="activityName" required>
+
+                <label for="activityStart">Starttid:</label>
+                <input type="time" id="activityStart" required>
+
+                <label for="activityEnd">Sluttid:</label>
+                <input type="time" id="activityEnd" required>
+
+                <label for="activityDay">Dag:</label>
+                <select id="activityDay" required>
+                    <option value="1">Måndag</option>
+                    <option value="2">Tisdag</option>
+                    <option value="3">Onsdag</option>
+                    <option value="4">Torsdag</option>
+                    <option value="5">Fredag</option>
+                    <option value="6">Lördag</option>
+                    <option value="0">Söndag</option>
+                </select>
+
+                <label for="activityRecurrence">Återkommer:</label>
+                <select id="activityRecurrence">
+                    <option value="once">En gång</option>
+                    <option value="weekly">Varje vecka</option>
+                    <option value="biweekly">Varannan vecka</option>
+                    <option value="monthly">Varje månad</option>
+                </select>
+
+                <label for="participantsGroup">Deltagare:</label>
+                <div class="checkbox-group" id="participantsGroup"></div>
+
+                <button type="submit" class="btn-primary">Spara</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="medicineModal" class="modal">
+        <div class="modal-content">
+            <span class="close">×</span>
+            <h3>Lägg till medicin</h3>
+            <form id="medicineForm">
+                <label for="medicineName">Medicinnamn:</label>
+                <input type="text" id="medicineName" required>
+
+                <label for="medicinePerson">Person:</label>
+                <select id="medicinePerson" required></select>
+
+                <label for="medicineFrequency">Frekvens:</label>
+                <select id="medicineFrequency" required>
+                    <option value="daily">Dagligen</option>
+                    <option value="twice">Två gånger per dag</option>
+                    <option value="three">Tre gånger per dag</option>
+                    <option value="weekly">En gång i veckan</option>
+                    <option value="asneeded">Vid behov</option>
+                </select>
+
+                <label for="medicineTimes">Tid(er):</label>
+                <input type="text" id="medicineTimes" placeholder="t.ex. 08:00, 20:00">
+
+                <button type="submit" class="btn-primary">Spara</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="shoppingModal" class="modal">
+        <div class="modal-content">
+            <span class="close">×</span>
+            <h3>Lägg till vara</h3>
+            <form id="shoppingForm">
+                <label for="shoppingItem">Vara:</label>
+                <input type="text" id="shoppingItem" list="shoppingSuggestions" required autocomplete="off">
+                <datalist id="shoppingSuggestions"></datalist>
+
+                <label for="shoppingQuantity">Antal/Mängd:</label>
+                <input type="text" id="shoppingQuantity" placeholder="t.ex. 2 st, 1 liter">
+
+                <button type="submit" class="btn-primary">Spara</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
